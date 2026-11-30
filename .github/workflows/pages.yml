@@ -10,10 +10,10 @@ on:
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
-# ИНЦИДЕНТ 2: прав для публикации пока недостаточно (нет id-token: write).
 permissions:
   contents: read
   pages: write
+  id-token: write
 
 concurrency:
   group: pages
@@ -33,7 +33,7 @@ jobs:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements-dev.txt
-          
+
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
